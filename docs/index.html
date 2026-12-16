@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FACTORY: The 3D content factory where AI agents edit my reels: setup guide</title>
+<meta name="description" content="The full setup from my reel: a live 3D factory floor that shows every reel moving through the pipeline while Claude Code works on it. Free and open source.">
+<style>
+  :root { --ink:#37352f; --dim:#787774; --line:#e9e9e7; --code:#f7f6f3; --tag1:#e3e2e0; --tag2:#d3e5ef; --tag3:#dbeddb; --link:#37352f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; line-height:1.6; font-size:16px; -webkit-font-smoothing:antialiased; }
+  .top { position:sticky; top:0; background:rgba(255,255,255,.95); border-bottom:1px solid var(--line); padding:10px 16px; font-size:14px; color:var(--dim); display:flex; gap:6px; align-items:center; z-index:5; }
+  .top b { color:var(--ink); font-weight:500; }
+  .cover { height:180px; background:radial-gradient(120% 140% at 20% 10%, #ff7a45 0%, #2a1840 45%, #0a0812 100%); position:relative; overflow:hidden; }
+  .cover::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 60px), repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 60px); }
+  main { max-width:720px; margin:0 auto; padding:0 24px 96px; }
+  .icon { font-size:72px; line-height:1; margin-top:-40px; position:relative; }
+  h1 { font-size:38px; line-height:1.2; font-weight:700; margin:16px 0 18px; letter-spacing:-.01em; }
+  .props { border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:22px; font-size:14px; }
+  .prop { display:flex; gap:12px; padding:5px 0; align-items:center; }
+  .prop > span:first-child { width:140px; color:var(--dim); flex-shrink:0; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:4px; margin-right:6px; font-size:13px; background:var(--tag1); }
+  .t2 { background:var(--tag2); } .t3 { background:var(--tag3); }
+  h2 { font-size:24px; font-weight:600; margin:38px 0 6px; }
+  p { margin:6px 0 10px; }
+  ul, ol { padding-left:26px; margin:6px 0 12px; } li { margin:4px 0; }
+  a { color:var(--link); text-decoration:underline; text-decoration-color:rgba(55,53,47,.4); text-underline-offset:2px; }
+  code { background:rgba(135,131,120,.15); color:#eb5757; border-radius:4px; padding:1px 5px; font-size:85%; font-family:"SFMono-Regular",Menlo,Consolas,monospace; }
+  .block { position:relative; background:var(--code); border-radius:6px; margin:10px 0 14px; }
+  .block pre { margin:0; padding:30px 18px 18px; overflow-x:auto; font-family:"SFMono-Regular",Menlo,Consolas,monospace; font-size:13.5px; line-height:1.55; white-space:pre; }
+  .copy { position:absolute; top:6px; right:8px; font-size:12px; border:1px solid var(--line); background:#fff; border-radius:5px; padding:2px 9px; cursor:pointer; color:var(--dim); }
+  .callout { display:flex; gap:12px; background:#f1f1ef; border-radius:6px; padding:14px 16px; margin:14px 0; }
+  .callout .e { font-size:20px; line-height:1.4; }
+  .btn { display:inline-block; background:#ff7a45; color:#fff; text-decoration:none; font-weight:600; padding:10px 18px; border-radius:8px; margin:6px 0 4px; }
+  .stations { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 12px; }
+  .stations span { font-size:13px; padding:3px 10px; border-radius:20px; background:#fbeee8; color:#a2492a; }
+  .foot { margin-top:48px; padding-top:18px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; }
+  @media (max-width:600px) { h1 { font-size:30px; } .prop > span:first-child { width:110px; } }
+</style>
+</head>
+<body>
+<div class="top">Heron <span>/</span> Free setups <span>/</span> <b>🏭 FACTORY</b></div>
+<div class="cover"></div>
+<main>
+  <div class="icon">🏭</div>
+  <h1>FACTORY: The 3D content factory where AI agents edit my reels: setup guide</h1>
+
+  <div class="props">
+    <div class="prop"><span>☰ Category</span><span><span class="tag">Claude Code</span><span class="tag">GitHub</span></span></div>
+    <div class="prop"><span>🕒 Created time</span><span>December 16, 2026</span></div>
+    <div class="prop"><span>☰ Tags</span><span><span class="tag t2">Setup Guide</span><span class="tag t3">Beginner Friendly</span></span></div>
+  </div>
+
+  <p>This is the full setup from my reel. You're getting the 3D factory I use to watch every reel move through editing while Claude Code works on it. Each reel is a card that walks from station to station as real files land, little robots move around the floor when Claude touches a reel, and you click any card to watch the latest cut right there.</p>
+  <p><b>The code:</b> <a href="https://github.com/heronjohnsonvigeant-spec/reel-factory">reel-factory on GitHub</a>. Free and open source (MIT licence).</p>
+  <a class="btn" href="https://github.com/heronjohnsonvigeant-spec/reel-factory">Open the code on GitHub →</a>
+
+  <div class="stations"><span>Idea</span><span>Script</span><span>Filmed</span><span>Editing</span><span>Rendering</span><span>Review</span><span>Delivered</span><span>Posted</span></div>
+
+  <h2>Install it safely</h2>
+  <p>You're downloading code and running it on your computer, so take two minutes to do it properly.</p>
+  <ul>
+    <li>Only get it from the GitHub link above. Skip copies posted in comments, on other sites or in DMs.</li>
+    <li>You don't need an account, an API key or a card to run the factory. If something asks you to pay for it, stop. You're in the wrong place.</li>
+    <li>The install step downloads two Python packages (FastAPI and Uvicorn) from PyPI, the normal place Python tools come from. Read each command before you paste it.</li>
+    <li>The factory only listens on your own computer and only reads the reels folder you point it at. Nothing is uploaded anywhere.</li>
+    <li>The Claude Code hook only logs steps that touch a reel folder, so nothing else you do with Claude ends up in the factory's log.</li>
+  </ul>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>A Mac, Windows or Linux computer.</li>
+    <li><a href="https://www.python.org/downloads/">Python</a> 3.10 or newer.</li>
+    <li><a href="https://claude.com/claude-code">Claude Code</a> if you want the robots to move (the board works without it).</li>
+  </ul>
+
+  <h2>Step 1: Get the code</h2>
+  <p>Open your terminal and paste these one at a time:</p>
+  <div class="block"><button class="copy">Copy</button><pre>git clone https://github.com/heronjohnsonvigeant-spec/reel-factory.git
+cd reel-factory
+pip install -r requirements.txt</pre></div>
+  <p>No git? On the GitHub page click <b>Code</b>, then <b>Download ZIP</b>, unzip it, open your terminal in that folder and run the last line.</p>
+
+  <h2>Step 2: Open the factory</h2>
+  <div class="block"><button class="copy">Copy</button><pre>python factory.py</pre></div>
+  <p>Then open <b>http://127.0.0.1:8793</b> in your browser. You'll see a sample day already on the floor: two reels at Script and two at Idea, so you can click around before you plug in your own.</p>
+
+  <h2>Step 3: Point it at your own reels</h2>
+  <div class="block"><button class="copy">Copy</button><pre>python factory.py --reels "PATH/TO/your/reels"</pre></div>
+  <p>Name your folders and files like this, one folder pair per filming day. The cards move on their own as each file shows up:</p>
+  <div class="block"><button class="copy">Copy</button><pre>reels/
+  2026-12-16-scripts/
+    01-factory-v1.txt         → Script
+    SLATE_2026-12-16.txt      → lines like  #3: "Idea title"  show at Idea
+  2026-12-16-film/
+    raw/01-factory.mp4        → Filmed
+    build_01_factory.py       → Editing
+    final/01-factory-v1.mp4   → Review (click the card to watch it)</pre></div>
+  <p>Mark the last two stations yourself when you send or post a reel:</p>
+  <div class="block"><button class="copy">Copy</button><pre>python factory.py note 2026-12-16/01 delivered
+python factory.py note 2026-12-16/01 posted</pre></div>
+
+  <h2>Step 4: Make the robots move with Claude Code</h2>
+  <ol>
+    <li>Open <code>.claude/settings.json</code> in the project where you edit your reels (create it if it isn't there).</li>
+    <li>Paste this in, with the full path to <code>hooks/factory_event.py</code> from Step 1:</li>
+  </ol>
+  <div class="block"><button class="copy">Copy</button><pre>{
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "python /full/path/to/reel-factory/hooks/factory_event.py" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "python /full/path/to/reel-factory/hooks/factory_event.py" } ] }
+    ]
+  }
+}</pre></div>
+  <ol start="3">
+    <li>Start Claude Code in that project and ask it to work on one of your reels. A robot walks to that reel's card and shows what it's doing.</li>
+  </ol>
+  <p>Using Codex too? File changes that no Claude step explains get credited to a second robot, so Codex shows up on the floor on its own.</p>
+
+  <div class="callout"><span class="e">✅</span><div>We tested this setup on 16 Dec 2026: the sample day loaded, a Claude edit to a script moved the robot to that reel, a "posted" note moved its card to Posted, and a step that touched a non-reel file was left out of the log.</div></div>
+
+  <h2>Step 5: Let Claude Code set it up for you (easier way)</h2>
+  <p>Open your terminal in your reels project, type <b>claude</b>, and paste this (swap in your own paths):</p>
+  <div class="block"><button class="copy">Copy</button><pre>Add the reel-factory hook from /full/path/to/reel-factory/hooks/factory_event.py to this project's .claude/settings.json for PostToolUse and Stop. Then tell me the command to start the factory pointed at my reels folder.</pre></div>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li>Want it on your phone? Run <code>python factory.py --reels PATH --lan</code>. It prints a private link you can open on the same Wi-Fi.</li>
+    <li>The Rendering station lights up while a render or check command is running on a reel, then the card moves to Review when the finished file lands.</li>
+    <li>Everything runs on your own computer. Nothing is uploaded anywhere.</li>
+    <li>reel-factory is MIT, so you can use it for anything.</li>
+  </ul>
+
+  <div class="foot">Built by Heron. If you set it up, send me a screenshot of your floor.</div>
+</main>
+<script>
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
+    navigator.clipboard.writeText(b.nextElementSibling.innerText).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); });
+  }));
+</script>
+</body>
+</html>
